@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-135728-064A-ChernevChernevHypothesis61ExtensionFieldCycles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite field $K$ satisfying the assumptions below, its structure graph contains a directed cycle of length greater than $1$.",
+          "title": "Chernev–Chernev Hypothesis 6.1 on nontrivial cycles in finite-field structure graphs",
+          "value": "Every element $a$ of $K$ gives a fixed vertex $(a,0)$. A cycle of length greater than one gives an additional weakly connected component. Together with the order-four example, the assertion singles out the field of order four as the only finite field of extension degree greater than one with exactly $|K|$ components."
+        },
+        "zh": {
+          "statement": "对每个满足下述条件的有限域 $K$，其结构图都含有长度大于 $1$ 的有向圈。",
+          "title": "Chernev–Chernev 假设 6.1（有限域结构图中的非平凡有向圈）",
+          "value": "有限域 $K$ 的每个元素 $a$ 都给出一个不动顶点 $(a,0)$。长度大于 1 的有向圈会给出一个额外的弱连通分支。结合四元域的例子可知，在扩张次数大于 1 的有限域中，只有四元域的结构图恰有 $|K|$ 个连通分支。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrey M. Chernev",
+          "Nikolay A. Chernev"
+        ],
+        "locator": "arXiv:2611.07521v1, §6, Hypothesis 6.1 (printed and PDF p. 8), with the structure graph of §3, Definition 3.1 (p. 3).",
+        "path": "README.md",
+        "prior_credit": "Statement 6.2 derives the cycle assertion in characteristics other than 2, 3 and 7 from Hypothesis 5.5. Statement 6.3 handles characteristics 3 and 7. Section 6 reports computations in characteristic 2 through extension degree 13. TrureTuring contributors prove the full Hypothesis 6.1 in Trureturing.StructureGraphCycles.result.",
+        "revision": "4268e2b6e7a7cff5844be222808cdb84b30daf98",
+        "sha256": "6e29cadba0323ea843e10718264e7131152b1ff17b127dc12a5fca0e6c646a03"
+      },
+      "state": "preparing",
+      "target_digest": "6d8ea7cc985293c18db9c6ae524dbf8e996f002d9dea39e595a6074e1daf3755"
+    }
+  }
 }
