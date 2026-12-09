@@ -24,6 +24,30 @@
           "value": "有限域 $K$ 的每个元素 $a$ 都给出一个不动顶点 $(a,0)$。长度大于 1 的有向圈会给出一个额外的弱连通分支。结合四元域的例子可知，在扩张次数大于 1 的有限域中，只有四元域的结构图恰有 $|K|$ 个连通分支。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree bound excludes prime fields. The cardinality bound excludes GF(4), the field shown in Figure 1. The graph contains loops, while 1 < r excludes them from the required witness.",
+        "correspondence": {
+          "conclusion": "For each eligible K there exist r > 1 and r pairwise distinct vertices joined by a directed edge from each vertex to the next, including the closing edge.",
+          "correspondence": "The universal field and order parameters encode the source domain, with the existential witness inside their scope. All four premises and the directed adjacency and distinctness conditions occur in the same implication as in the manuscript.",
+          "definitions": "Definition 3.1 on page 3 gives the directed graph of the successor (a,b) ↦ (a+b,ab) on ordered pairs. A directed cycle is an injective list whose directed edges follow the successor index and return to its first vertex.",
+          "hypotheses": "K is a field with finite enumeration and order p^n, with p prime, n greater than one and the order different from four. The finite-field order formula identifies n as the degree over the prime field.",
+          "reviewer": "site-review-8PXpMBZzbiYpyfpSUNfBvxUzCRn7pteqeAgaAi7aCxc",
+          "scope": "The target is the whole of Hypothesis 6.1. Hypothesis 4.2 in §4 concerns the classification of finite rings and Hypothesis 5.5 in §5 concerns prime fields. The authors’ §9 discussion of long cycles leaves the desired lengths open.",
+          "source_statement": "Hypothesis 6.1 in §6 on printed and PDF page 8 asserts a cycle of length greater than one for every finite field of extension degree greater than one other than GF(4)."
+        },
+        "dependencies": "The frozen proposition uses Mathlib for fields, finite cardinalities, directed graphs and finite indices. Its source correspondence uses the prime-power order and isomorphism class of each finite field. The fixed TrureTuring result supplies the complete affirmative proof independently of the paper’s conditional argument.",
+        "domains": "Field K and Fintype K represent a finite field. The natural numbers p and n encode its characteristic and prime-field degree through the order formula, and Fin r indexes the ordered pairs in the cycle.",
+        "evidence": {
+          "audit_sha256": "eb888678ea43670341921a090d855adc99319813cedcf36083fbedf1d2c3e7e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e36fc875d723f363b12637252ba9654ab900885b3775baede3ed4c91f23a600f"
+        },
+        "nonvacuity": "GF(8) with p = 2 and n = 3 and GF(9) with p = 3 and n = 2 satisfy all the premises. The length bound requires a cycle with at least two distinct vertices.",
+        "preparer": "site-publication-4268e2b6e7a7cff5844be222808cdb84b30daf98",
+        "reviewer": "site-review-8PXpMBZzbiYpyfpSUNfBvxUzCRn7pteqeAgaAi7aCxc",
+        "source_sha256": "6e29cadba0323ea843e10718264e7131152b1ff17b127dc12a5fca0e6c646a03",
+        "target_digest": "6d8ea7cc985293c18db9c6ae524dbf8e996f002d9dea39e595a6074e1daf3755"
+      },
       "source": {
         "authors": [
           "Andrey M. Chernev",
@@ -35,7 +59,7 @@
         "revision": "4268e2b6e7a7cff5844be222808cdb84b30daf98",
         "sha256": "6e29cadba0323ea843e10718264e7131152b1ff17b127dc12a5fca0e6c646a03"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6d8ea7cc985293c18db9c6ae524dbf8e996f002d9dea39e595a6074e1daf3755"
     }
   }
