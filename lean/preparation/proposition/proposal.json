@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be a finite field of order $p^n$, where $p$ is prime",
+      "id": "finite-field-order",
+      "lean_fragment": "∀ (K : Type) [Field K] [Fintype K] (p n : ℕ),\n    Nat.Prime p → 1 < n → Fintype.card K = p ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n>1$ is the extension degree over the prime field, and $p^n\\ne 4$",
+      "id": "extension-degree-and-exception",
+      "lean_fragment": "Nat.Prime p → 1 < n → Fintype.card K = p ^ n → Fintype.card K ≠ 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The structure graph has vertex set $K\\times K$ and a directed edge $(a,b)\\to(a+b,ab)$ for each ordered pair.",
+      "id": "structure-graph",
+      "lean_fragment": "(v.1 + v.2, v.1 * v.2)\n\n/-- The structure graph has a directed edge from each pair to its successor. -/\ndef ChernevExtensionFieldCycles.structureGraph (R : Type*) [Ring R] : Digraph (R × R) where\n  Adj v w := ChernevExtensionFieldCycles.phi v = w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A directed cycle of length $r$ consists of pairwise distinct vertices $v_0,\\ldots,v_{r-1}$",
+      "id": "cycle-vertices",
+      "lean_fragment": "(G : Digraph V) (r : ℕ) (v : Fin r → V) : Prop :=\n  0 < r ∧ Function.Injective v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with a directed edge from $v_i$ to $v_{(i+1)\\bmod r}$ for every $0\\le i<r$.",
+      "id": "cycle-successor",
+      "lean_fragment": "∀ i j : Fin r, j.val = (i.val + 1) % r → G.Adj (v i) (v j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite field $K$ satisfying the assumptions below, its structure graph contains a directed cycle of length greater than $1$.",
+      "id": "nontrivial-cycle-exists",
+      "lean_fragment": "∃ (r : ℕ) (v : Fin r → K × K),\n        1 < r ∧ ChernevExtensionFieldCycles.IsDirectedCycle\n          (ChernevExtensionFieldCycles.structureGraph K) r v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4268e2b6e7a7cff5844be222808cdb84b30daf98",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a directed cycle of length greater than one in every finite field of extension degree greater than one and order different from four. The cycle is an injective finite list with the directed edges read cyclically.",
+      "credit": "Andrey M. Chernev and Nikolay A. Chernev state Hypothesis 6.1 in §6 of arXiv:2611.07521v1. Statement 6.2 is conditional on Hypothesis 5.5, Statement 6.3 handles characteristics 3 and 7, and §6 reports characteristic-two computations. TrureTuring (The Omega Institute) proves the full target in Trureturing.StructureGraphCycles.result.",
+      "motivation": "Every vertex (a,0) is fixed. In a finite functional graph each weak component has one directed cycle, so a cycle of length greater than one gives a component in addition to the |K| loop components.",
+      "statement": "For every finite field $K$ satisfying the assumptions below, its structure graph contains a directed cycle of length greater than $1$.",
+      "title": "Chernev–Chernev Hypothesis 6.1 on nontrivial cycles in finite-field structure graphs"
+    },
+    "zh": {
+      "contribution": "目标要求每个扩张次数大于一且阶数不为四的有限域，其结构图都含有长度大于一的有向圈。Lean 用有限指标上的单射列出圈顶点，并要求每一步都有相应的有向边。",
+      "credit": "Andrey M. Chernev 与 Nikolay A. Chernev 在 arXiv:2611.07521v1 第 6 节提出假设 6.1。命题 6.2 依赖假设 5.5，命题 6.3 处理特征 3 和 7，第 6 节还报告了特征 2 的计算验证。TrureTuring（The Omega Institute）的 Trureturing.StructureGraphCycles.result 给出完整证明。",
+      "motivation": "每个顶点 (a,0) 都是不动点。有限函数图的每个弱连通分支都恰有一个有向圈，因此长度大于一的圈会给出一个额外的弱连通分支。",
+      "statement": "对每个满足下述条件的有限域 $K$，其结构图都含有长度大于 $1$ 的有向圈。",
+      "title": "Chernev–Chernev 假设 6.1（有限域结构图中的非平凡有向圈）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-135728-064A-ChernevChernevHypothesis61ExtensionFieldCycles",
+  "review_scope": {
+    "boundary_cases": "The degree bound excludes prime fields. The cardinality bound excludes GF(4), the field shown in Figure 1. The graph contains loops, while 1 < r excludes them from the required witness.",
+    "correspondence": {
+      "conclusion": "For each eligible K there exist r > 1 and r pairwise distinct vertices joined by a directed edge from each vertex to the next, including the closing edge.",
+      "correspondence": "The universal field and order parameters encode the source domain, with the existential witness inside their scope. All four premises and the directed adjacency and distinctness conditions occur in the same implication as in the manuscript.",
+      "definitions": "Definition 3.1 on page 3 gives the directed graph of the successor (a,b) ↦ (a+b,ab) on ordered pairs. A directed cycle is an injective list whose directed edges follow the successor index and return to its first vertex.",
+      "hypotheses": "K is a field with finite enumeration and order p^n, with p prime, n greater than one and the order different from four. The finite-field order formula identifies n as the degree over the prime field.",
+      "reviewer": "site-review-8PXpMBZzbiYpyfpSUNfBvxUzCRn7pteqeAgaAi7aCxc",
+      "scope": "The target is the whole of Hypothesis 6.1. Hypothesis 4.2 in §4 concerns the classification of finite rings and Hypothesis 5.5 in §5 concerns prime fields. The authors’ §9 discussion of long cycles leaves the desired lengths open.",
+      "source_statement": "Hypothesis 6.1 in §6 on printed and PDF page 8 asserts a cycle of length greater than one for every finite field of extension degree greater than one other than GF(4)."
+    },
+    "dependencies": "The frozen proposition uses Mathlib for fields, finite cardinalities, directed graphs and finite indices. Its source correspondence uses the prime-power order and isomorphism class of each finite field. The fixed TrureTuring result supplies the complete affirmative proof independently of the paper’s conditional argument.",
+    "domains": "Field K and Fintype K represent a finite field. The natural numbers p and n encode its characteristic and prime-field degree through the order formula, and Fin r indexes the ordered pairs in the cycle.",
+    "nonvacuity": "GF(8) with p = 2 and n = 3 and GF(9) with p = 3 and n = 2 satisfy all the premises. The length bound requires a cycle with at least two distinct vertices.",
+    "preparer": "site-publication-4268e2b6e7a7cff5844be222808cdb84b30daf98",
+    "reviewer": "site-review-8PXpMBZzbiYpyfpSUNfBvxUzCRn7pteqeAgaAi7aCxc",
+    "source_sha256": "6e29cadba0323ea843e10718264e7131152b1ff17b127dc12a5fca0e6c646a03",
+    "target_digest": "6d8ea7cc985293c18db9c6ae524dbf8e996f002d9dea39e595a6074e1daf3755"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey M. Chernev",
+      "Nikolay A. Chernev"
+    ],
+    "locator": "arXiv:2611.07521v1, §6, Hypothesis 6.1 (printed and PDF p. 8), with the structure graph of §3, Definition 3.1 (p. 3).",
+    "path": "README.md",
+    "prior_credit": "Statement 6.2 derives the cycle assertion in characteristics other than 2, 3 and 7 from Hypothesis 5.5. Statement 6.3 handles characteristics 3 and 7. Section 6 reports computations in characteristic 2 through extension degree 13. TrureTuring contributors prove the full Hypothesis 6.1 in Trureturing.StructureGraphCycles.result.",
+    "revision": "4268e2b6e7a7cff5844be222808cdb84b30daf98",
+    "sha256": "6e29cadba0323ea843e10718264e7131152b1ff17b127dc12a5fca0e6c646a03"
+  },
+  "source_digest": "6e29cadba0323ea843e10718264e7131152b1ff17b127dc12a5fca0e6c646a03",
+  "sources": {
+    "README.md": {
+      "sha256": "6e29cadba0323ea843e10718264e7131152b1ff17b127dc12a5fca0e6c646a03"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The successor of an ordered pair in the structure graph. -/\ndef ChernevExtensionFieldCycles.phi {R : Type*} [Ring R] (v : R × R) : R × R :=\n  (v.1 + v.2, v.1 * v.2)\n\n/-- The structure graph has a directed edge from each pair to its successor. -/\ndef ChernevExtensionFieldCycles.structureGraph (R : Type*) [Ring R] : Digraph (R × R) where\n  Adj v w := ChernevExtensionFieldCycles.phi v = w\n\n/-- A cyclic list of distinct vertices with a directed edge to each successor. -/\ndef ChernevExtensionFieldCycles.IsDirectedCycle {V : Type*}\n    (G : Digraph V) (r : ℕ) (v : Fin r → V) : Prop :=\n  0 < r ∧ Function.Injective v ∧\n    ∀ i j : Fin r, j.val = (i.val + 1) % r → G.Adj (v i) (v j)\n\n/-- Chernev–Chernev, Hypothesis 6.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K] (p n : ℕ),\n    Nat.Prime p → 1 < n → Fintype.card K = p ^ n → Fintype.card K ≠ 4 →\n      ∃ (r : ℕ) (v : Fin r → K × K),\n        1 < r ∧ ChernevExtensionFieldCycles.IsDirectedCycle\n          (ChernevExtensionFieldCycles.structureGraph K) r v\n",
+    "state": "preparing",
+    "target_digest": "6d8ea7cc985293c18db9c6ae524dbf8e996f002d9dea39e595a6074e1daf3755"
+  },
+  "target_id": "proposition"
+}

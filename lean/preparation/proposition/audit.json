@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A prime-field presentation has degree one and fails the degree premise. The four-element presentation satisfies the prime-power equation and fails the explicit exception premise.",
+      "clause": "finite-field-order",
+      "conclusion": "For each eligible carrier and pair p, n, the conclusion supplies a directed cycle in the graph of that same carrier.",
+      "definitions": "Field K supplies the field operations and Fintype K gives the finite carrier whose cardinality is measured by Fintype.card K.",
+      "dependencies": "The prime-power description follows from counting a basis over the prime subfield. Uniqueness of the prime base and exponent identifies p and n with the characteristic and the extension degree.",
+      "hypotheses": "Nat.Prime p and the cardinality equation require a prime base and the exact order p to the power n, together with the degree and exception conditions in the next clause.",
+      "nonvacuity": "For GF(8), the choice p = 2 and n = 3 makes the cardinality equation and all the other domain premises hold.",
+      "quantifiers": "The universal binders cover each field carrier with its field operations and finite enumeration, and each pair of natural numbers p and n.",
+      "scope_and_credit": "The Galois fields in the authors’ Hypothesis 6.1 are arbitrary finite fields, as defined in §2. Every such isomorphism type has a carrier in Type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite fields of degree one are outside the domain. With p prime and n > 1, order four occurs exactly for p = 2 and n = 2.",
+      "clause": "extension-degree-and-exception",
+      "conclusion": "Every field satisfying both restrictions and the prime-power order condition has the cycle required by Hypothesis 6.1.",
+      "definitions": "For a finite field in characteristic p, its cardinality is p raised to its dimension over the prime subfield. The displayed equation therefore expresses that degree by n.",
+      "dependencies": "The prime-power order formula identifies the degree, and uniqueness up to isomorphism of finite fields of fixed order makes exclusion by order faithful.",
+      "hypotheses": "The strict inequality 1 < n encodes extension degree greater than one, and Fintype.card K ≠ 4 excludes every field isomorphic to GF(4).",
+      "nonvacuity": "GF(9) qualifies with p = 3 and n = 2, and GF(8) qualifies with p = 2 and n = 3, so degree two and characteristic two both occur among eligible fields.",
+      "quantifiers": "The restrictions apply to the universally bound p and n and to each finite field K before a cycle witness is chosen.",
+      "scope_and_credit": "The authors place the exception in §6, Hypothesis 6.1. Figure 1 and the discussion on page 5 show that every directed cycle of GF(4) is a loop.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertex (a,0) has itself as its successor. The adjacency relation includes these loops, which the main conclusion’s strict length bound excludes as witnesses.",
+      "clause": "structure-graph",
+      "conclusion": "A directed edge goes from v to w exactly when w is the sum-and-product successor of v, as in Definition 3.1.",
+      "definitions": "phi sends the ordered pair (a,b) to (a+b,ab), and structureGraph declares an edge when this successor equals the destination.",
+      "dependencies": "The definition uses Digraph.Adj on ordered pairs and the field’s addition and multiplication. Isomorphisms preserve both operations and hence preserve successors.",
+      "hypotheses": "The definition uses the addition and multiplication of a ring, which are supplied by each field K in the target. It is defined on the full Cartesian square.",
+      "nonvacuity": "Each field supplies at least the pair (0,0), and the formula gives its edge to itself. Each other pair also has its specified successor.",
+      "quantifiers": "Adjacency applies to every source and destination pair in K × K, with the successor determined for every source.",
+      "scope_and_credit": "Definition 3.1 in §3 of the paper gives this directed graph. The paper’s introduction credits A. Lipkovski with the graph construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is excluded inside the cycle predicate, and length one is excluded by the target even though a single loop is a positive-length directed cycle.",
+      "clause": "cycle-vertices",
+      "conclusion": "The witness has exactly r distinct vertices, so a closed walk with a repeated vertex cannot qualify as a cycle of that length.",
+      "definitions": "The function v : Fin r → V describes the r listed vertices, and Function.Injective v expresses that distinct indices label distinct vertices.",
+      "dependencies": "The indexing and distinctness use Fin and Function.Injective. In this target the ambient vertex type V is K × K.",
+      "hypotheses": "The cycle predicate requires 0 < r for a nonempty cyclic list. The proposition also imposes 1 < r on its witness.",
+      "nonvacuity": "For r > 1 the indices zero and one are distinct elements of Fin r, so injectivity is a substantive test on the vertices.",
+      "quantifiers": "The vertex list has one value for each index in Fin r. Injectivity compares all pairs of indices in that range.",
+      "scope_and_credit": "The list realizes the paper’s directed cycles from §2 and its length requirement in §6, with distinctness spelled out in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last index, the remainder of r modulo r is zero. At length one the condition would ask for a loop, and target witnesses have length greater than one.",
+      "clause": "cycle-successor",
+      "conclusion": "The edge condition holds at every step and wraps from index r minus one to index zero, closing the cycle in the specified direction.",
+      "definitions": "The equation on natural index values chooses the successor and G.Adj (v i) (v j) supplies the oriented edge between those vertices.",
+      "dependencies": "The wraparound uses natural remainders and the bounds on Fin indices. The directed edge itself uses the structure graph’s stated successor.",
+      "hypotheses": "For the positive r required by IsDirectedCycle, the remainder lies below r, so the antecedent selects an actual member of Fin r for every i.",
+      "nonvacuity": "There is a successor index for each vertex, so the implication has an applicable antecedent at every vertex of any eligible list.",
+      "quantifiers": "The predicate checks every i and j in Fin r. For each i there is exactly one j whose value is the next index modulo r.",
+      "scope_and_credit": "This condition formalizes the directed cycles used in §2 and keeps the edge orientation of Definition 3.1 throughout the cycle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A loop cannot witness 1 < r. A two-cycle would meet the length condition if present, while a longer cycle also meets it.",
+      "clause": "nontrivial-cycle-exists",
+      "conclusion": "An eligible field has at least one directed cycle of length strictly greater than one, in the affirmative direction of Hypothesis 6.1.",
+      "definitions": "The graph in the witness is the structure graph of K, and IsDirectedCycle combines positive length, distinct vertices and the directed successor edges.",
+      "dependencies": "The target uses its explicit graph and cycle definitions. The separate upstream result proves the same claim after unfolding those definitions and has no Hypothesis 5.5 premise.",
+      "hypotheses": "The existential assertion is made under precisely the stated field, prime, degree, exact order and order-four premises.",
+      "nonvacuity": "The domain includes GF(8) and GF(9), and the fixed vertices (a,0) in their graphs cannot supply the strict-length witness.",
+      "quantifiers": "After all universal field parameters satisfy the premises, the target existentially quantifies the length r and then a list v indexed by Fin r.",
+      "scope_and_credit": "Andrey M. Chernev and Nikolay A. Chernev pose Hypothesis 6.1 in §6. TrureTuring’s StructureGraphCycles.result proves the full assertion at the fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e36fc875d723f363b12637252ba9654ab900885b3775baede3ed4c91f23a600f",
+  "repository": "lean4human/L4H-20261209-135728-064A-ChernevChernevHypothesis61ExtensionFieldCycles",
+  "reviewer_operation": "site-review-8PXpMBZzbiYpyfpSUNfBvxUzCRn7pteqeAgaAi7aCxc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target capture the full sentence of Hypothesis 6.1 on page 8 using the finite-field conventions of §2 and the directed successor of Definition 3.1 on page 3. The six clauses cover arbitrary finite fields with prime-power order, the degree bound and GF(4) exception, the vertex and edge definitions, pairwise distinct indexed vertices, the directed closing edge and the existential length bound. Statements 6.2–6.3 and the computations on pages 8–10 give partial results for the same hypothesis. The finite-ring classification in Hypothesis 4.2 and the prime-field question in Hypothesis 5.5 have separate source coordinates.",
+  "source_digest": "6e29cadba0323ea843e10718264e7131152b1ff17b127dc12a5fca0e6c646a03",
+  "target_id": "proposition"
+}
